@@ -1,4 +1,4 @@
-/** Turns the static step list into an auto-playing tour and opens the visitor's install guide. */
+/** Turns the static step list into an auto-playing tour and marks the visitor's install card. */
 const demo = document.querySelector<HTMLElement>('.demo')!;
 const slides = [...demo.querySelectorAll<HTMLElement>('.slide')];
 const dots = [...demo.querySelectorAll<HTMLButtonElement>('[data-step]')];
@@ -53,4 +53,4 @@ const os = ios
           : /Macintosh/.test(ua)
             ? 'mac'
             : 'other';
-document.querySelector<HTMLDetailsElement>(`details[data-os="${os}"]`)!.open = true;
+document.querySelector(`.cards [data-os="${os}"]`)!.classList.add('mine');

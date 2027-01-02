@@ -553,6 +553,45 @@ details ol {
   padding-inline-start: 1.5rem;
 }
 
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+.cards article {
+  background: var(--strap);
+  border: 2px solid var(--field-line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.cards h3 {
+  font-size: 1.15rem;
+  margin-block-end: 0.75rem;
+}
+.cards ol {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  color: var(--soft);
+}
+.cards li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.6rem;
+  padding-block: 0.3rem;
+}
+.cards li::before {
+  content: counter(step);
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--grass);
+  color: var(--strap);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
 .end {
   display: flex;
   flex-direction: column;
@@ -581,6 +620,7 @@ footer {
     display: none;
   }
   .story ol,
+  .cards,
   .compare,
   .pains {
     grid-template-columns: repeat(2, minmax(0, 1fr));

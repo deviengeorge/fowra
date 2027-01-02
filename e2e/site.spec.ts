@@ -41,10 +41,10 @@ test('every tab stays inside the installed app, so Chrome shows no address bar',
   for (const path of paths) expect(path.startsWith(scope), path).toBe(true);
 });
 
-test('landing tour moves between steps and opens an install guide', async ({ page }) => {
+test('landing tour moves between steps and marks the install card', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /^خطوة 3/ }).click();
   await expect(page.locator('#step-3')).toBeVisible();
   await expect(page.locator('#step-1')).toBeHidden();
-  await expect(page.locator('details[data-os="android"]')).toHaveAttribute('open', '');
+  await expect(page.locator('.cards [data-os="android"]')).toHaveClass('mine');
 });
