@@ -47,4 +47,5 @@ test('landing tour moves between steps and marks the install card', async ({ pag
   await expect(page.locator('#step-3')).toBeVisible();
   await expect(page.locator('#step-1')).toBeHidden();
   await expect(page.locator('.cards [data-os="android"]')).toHaveClass('mine');
+  await expect(page.locator('.cards article').first()).toHaveClass('mine');
 });

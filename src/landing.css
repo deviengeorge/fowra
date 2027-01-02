@@ -564,6 +564,21 @@ details ol {
   border-radius: var(--radius);
   padding: 1.25rem;
 }
+.cards article.mine {
+  border-color: var(--grass);
+  box-shadow: 0 0 0 2px var(--grass);
+}
+.mine::before {
+  content: 'جهازك';
+  float: inline-end;
+  background: var(--clock);
+  border-radius: var(--radius-btn);
+  padding-inline: 0.75rem;
+  font-size: 0.8rem;
+}
+:lang(en) .mine::before {
+  content: 'Your device';
+}
 .icons {
   display: flex;
   gap: 0.6rem;
