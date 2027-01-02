@@ -564,6 +564,17 @@ details ol {
   border-radius: var(--radius);
   padding: 1.25rem;
 }
+.icons {
+  display: flex;
+  gap: 0.6rem;
+  margin-block-end: 0.75rem;
+  color: var(--grass);
+}
+.icons svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: currentColor;
+}
 .cards h3 {
   font-size: 1.15rem;
   margin-block-end: 0.75rem;
