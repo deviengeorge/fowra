@@ -51,12 +51,23 @@ public class TimerPlugin extends Plugin {
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .build();
         manager(context).notify(TIMER_ID, notification);
+        ReminderReceiver.cancel(context);
+        ReminderReceiver.schedule(
+            context,
+            new Intent(context, ReminderReceiver.class)
+                .putExtra("since", call.getData().optLong("since"))
+                .putExtra("every", call.getData().optLong("every"))
+                .putExtra("channel", call.getString("remindChannel"))
+                .putExtra("title", call.getString("remindTitle"))
+                .putExtra("body", call.getString("remindBody"))
+        );
         call.resolve();
     }
 
     @PluginMethod
     public void hide(PluginCall call) {
         manager(getContext()).cancel(TIMER_ID);
+        ReminderReceiver.cancel(getContext());
         call.resolve();
     }
 

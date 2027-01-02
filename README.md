@@ -132,3 +132,13 @@ More: [product notes](PRODUCT.md) · [design system](DESIGN.md) ·
 ---
 
 Independent project, not affiliated with Sony or PlayStation.
+
+## Android app
+
+The same app in a Capacitor shell, plus a live timer and a "did the players change?" reminder in the notification panel. iPhones keep using the website.
+
+```bash
+npm run apk   # needs JDK 21 and the Android SDK (platform 36)
+```
+
+The APK lands in `android/app/build/outputs/apk/debug/`.

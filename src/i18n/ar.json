@@ -254,5 +254,8 @@
   "transfer.done": "القعدة دي اتستلمت قبل كده",
   "transfer.busy": "خلّص القعدة المفتوحة الأول",
   "transfer.loading": "ثانية…",
-  "timer.channel": "عداد اللعب"
+  "timer.channel": "عداد اللعب",
+  "timer.remindChannel": "تذكير اللعيبة",
+  "timer.remindTitle": "اللعيبة اتغيروا؟",
+  "timer.remindBody": "{room} لسه شغالة: لو حد دخل أو خرج حدّث العداد"
 }

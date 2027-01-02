@@ -254,5 +254,8 @@
   "transfer.done": "This session was already taken",
   "transfer.busy": "Finish your open session first",
   "transfer.loading": "One moment…",
-  "timer.channel": "Play timer"
+  "timer.channel": "Play timer",
+  "timer.remindChannel": "Player reminder",
+  "timer.remindTitle": "Did the players change?",
+  "timer.remindBody": "{room} is still running: update the timer if someone joined or left"
 }

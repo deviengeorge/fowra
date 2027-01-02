@@ -13,7 +13,7 @@ const session: Session = {
 };
 
 it('counts from the start of the running period', () => {
-  expect(timerFor([session])).toMatchObject({ since: 1000, body: 'Ali' });
+  expect(timerFor([session])).toMatchObject({ since: 1000, body: 'Ali', every: 1_800_000 });
 });
 
 it('shows nothing once the room is stopped or paid', () => {

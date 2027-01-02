@@ -37,6 +37,7 @@ SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, afte
 - `src/lib/services/`: every change to saved data (`session`, `data`). Do not write updaters inline in UI
 - `src/store.tsx`: all data, saved to `localStorage` key `ps-room`
 - `api/transfer.js`: the only server code. Holds a session 5 minutes in Upstash Redis to move it to another phone (`src/lib/transfer.ts`, `components/Transfer.tsx`). Needs `KV_REST_API_URL` and `KV_REST_API_TOKEN` on Vercel
+- `android/`: Capacitor shell built from `vite build --mode native` (`npm run apk`). Own Java: `TimerPlugin`, `ReminderReceiver`. Code only for the app sits behind `native` (`src/lib/native.ts`)
 - `src/pages/`, `src/components/`: UI. `Dialog.tsx` wraps Radix Dialog
 - `src/index.css`: app styles. Tailwind v4: tokens in `@theme`, shared shapes in `@layer components`, one-off layout as utilities on the 4px scale
 - `index.html` + `src/landing.css` + `src/landing.ts`: static landing, no React. Tour screens in `public/guide`
