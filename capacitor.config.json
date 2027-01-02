@@ -1,0 +1,7 @@
+{
+  "appId": "app.vercel.fowra",
+  "appName": "فورة",
+  "webDir": "dist-native",
+  "backgroundColor": "#10261c",
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}

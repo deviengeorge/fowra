@@ -14,9 +14,15 @@
     "build": "tsc --noEmit && vite build",
     "test:e2e": "playwright test",
     "lint": "oxlint && oxfmt --check",
-    "fix": "oxlint --fix && oxfmt"
+    "fix": "oxlint --fix && oxfmt",
+    "build:android": "tsc --noEmit && vite build --mode native && mv dist-native/app/index.html dist-native/index.html && cap sync android",
+    "apk": "npm run build:android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/share": "^8.0.4",
     "@dicebear/core": "^11.2.1",
     "@dicebear/styles": "^11.2.1",
     "@fontsource-variable/alexandria": "^6.0.1",
@@ -32,6 +38,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@capacitor/cli": "^8.7.2",
     "@playwright/test": "^1.62.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",

@@ -25,5 +25,5 @@
     "jsx-a11y/no-autofocus": "off",
     "jsx-a11y/prefer-tag-over-role": "off"
   },
-  "ignorePatterns": ["dist", "test-results"]
+  "ignorePatterns": ["dist", "dist-native", "android", "test-results"]
 }

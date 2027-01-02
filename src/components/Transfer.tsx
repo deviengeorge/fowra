@@ -4,7 +4,7 @@ import { t, type Key } from '../i18n';
 import { deleteSession, receiveSession, setTransfer } from '../lib/services/data';
 import { qrSVG } from '../lib/qr';
 import { shareText } from '../lib/share';
-import { cancel, download, idIn, linkFor, take, upload, type Fail } from '../lib/transfer';
+import { cancel, download, idIn, linkFor, openPath, take, upload, type Fail } from '../lib/transfer';
 import type { Session } from '../lib/types';
 import { useStore } from '../store';
 import { Dialog, Sheets } from './Dialog';
@@ -45,7 +45,7 @@ export function PasteDialog({ onClose }: { onClose: () => void }) {
         onSubmit={(e) => {
           e.preventDefault();
           const id = idIn(text);
-          if (id) location.assign(linkFor(id));
+          if (id) location.assign(openPath(id));
           else setBad(true);
         }}
       >

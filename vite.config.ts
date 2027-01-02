@@ -16,15 +16,20 @@ const appRoutes: Plugin = {
   configurePreviewServer: (server) => void server.middlewares.use(appRewrite),
 };
 
-export default defineConfig({
+// `--mode native` builds only the app, for the Android shell: no landing pages, no service worker
+export default defineConfig(({ mode }) => ({
   appType: 'mpa',
-  build: { rolldownOptions: { input: { landing: 'index.html', landingEn: 'en/index.html', app: 'app/index.html' } } },
+  build:
+    mode === 'native'
+      ? { outDir: 'dist-native', rolldownOptions: { input: { app: 'app/index.html' } } }
+      : { rolldownOptions: { input: { landing: 'index.html', landingEn: 'en/index.html', app: 'app/index.html' } } },
   test: { include: ['src/**/*.test.ts'] },
   plugins: [
     appRoutes,
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'native',
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
@@ -51,4 +56,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
