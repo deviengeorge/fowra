@@ -1,6 +1,5 @@
 import { t } from './i18n';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { native } from './lib/native';
 import { revise } from './lib/session';
 import { load, parseBackup, save, KEY } from './lib/storage';
 import { timerFor } from './lib/timer';
@@ -22,7 +21,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => setUnsaved(!save(data)), [data]);
   // the Android app keeps the running timer in the notification panel
   useEffect(() => {
-    if (native) import('./lib/nativeTimer').then((m) => m.syncTimer(timerFor(data.sessions)));
+    // written out, not imported: only then does the web build drop the import
+    if (import.meta.env.MODE === 'native')
+      import('./lib/nativeTimer').then((m) => m.syncTimer(timerFor(data.sessions)));
   }, [data]);
   // the installed app and a browser tab share storage: take the other one's save, or ours would overwrite it
   useEffect(() => {

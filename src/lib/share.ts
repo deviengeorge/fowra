@@ -1,8 +1,7 @@
-import { native } from './native';
-
 /** False when the share sheet was dismissed. */
 export async function shareFile(file: File) {
-  if (native) return (await import('./nativeShare')).nativeShareFile(file);
+  // written out, not imported: only then does the web build drop the import
+  if (import.meta.env.MODE === 'native') return (await import('./nativeShare')).nativeShareFile(file);
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });
@@ -21,7 +20,8 @@ export async function shareFile(file: File) {
 
 /** True when the text went to the clipboard instead of a share sheet. */
 export async function shareText(text: string) {
-  if (native) {
+  // written out, not imported: only then does the web build drop the import
+  if (import.meta.env.MODE === 'native') {
     await (await import('./nativeShare')).nativeShareText(text);
     return false;
   }
