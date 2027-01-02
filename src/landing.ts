@@ -53,4 +53,6 @@ const os = ios
           : /Macintosh/.test(ua)
             ? 'mac'
             : 'other';
-document.querySelector(`.cards [data-os="${os}"]`)!.classList.add('mine');
+const mine = document.querySelector(`.cards [data-os="${os}"]`)!;
+mine.classList.add('mine');
+mine.parentElement!.prepend(mine);
