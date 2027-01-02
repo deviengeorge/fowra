@@ -1,7 +1,9 @@
 import { t } from './i18n';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { native } from './lib/native';
 import { revise } from './lib/session';
 import { load, parseBackup, save, KEY } from './lib/storage';
+import { timerFor } from './lib/timer';
 import type { Data, Session } from './lib/types';
 
 type Store = {
@@ -18,6 +20,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   // only storage knows whether the write worked, so this state has to come from the effect
   // oxlint-disable-next-line react/set-state-in-effect
   useEffect(() => setUnsaved(!save(data)), [data]);
+  // the Android app keeps the running timer in the notification panel
+  useEffect(() => {
+    if (native) import('./lib/nativeTimer').then((m) => m.syncTimer(timerFor(data.sessions)));
+  }, [data]);
   // the installed app and a browser tab share storage: take the other one's save, or ours would overwrite it
   useEffect(() => {
     const sync = (e: StorageEvent) => {

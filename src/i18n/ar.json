@@ -253,5 +253,6 @@
   "transfer.gone": "اللينك انتهى أو اتلغى",
   "transfer.done": "القعدة دي اتستلمت قبل كده",
   "transfer.busy": "خلّص القعدة المفتوحة الأول",
-  "transfer.loading": "ثانية…"
+  "transfer.loading": "ثانية…",
+  "timer.channel": "عداد اللعب"
 }

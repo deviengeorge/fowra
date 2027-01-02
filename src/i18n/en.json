@@ -253,5 +253,6 @@
   "transfer.gone": "The link expired or was cancelled",
   "transfer.done": "This session was already taken",
   "transfer.busy": "Finish your open session first",
-  "transfer.loading": "One moment…"
+  "transfer.loading": "One moment…",
+  "timer.channel": "Play timer"
 }
