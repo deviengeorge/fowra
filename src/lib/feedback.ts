@@ -11,7 +11,7 @@ export const buzz = (pattern: number | number[]) => {
 };
 
 let ac: AudioContext | undefined;
-const audio = () => (ac ??= new AudioContext());
+export const audio = () => (ac ??= new AudioContext());
 
 // iOS opens audio only from a finger, and a long press plays from a timer: open it on every lift
 addEventListener('pointerup', () => {
@@ -89,14 +89,6 @@ const CUES = {
     play: (ac, at) => {
       tone(ac, at, 988, 0.08);
       tone(ac, at + 0.08, 1319, 0.35, { fade: 8 });
-    },
-  },
-  // sad trombone: three falling notes, then a long wobbling one
-  kooz: {
-    buzz: [100, 80, 100, 80, 100, 80, 500],
-    play: (ac, at) => {
-      [392, 370, 349].forEach((f, i) => tone(ac, at + i * 0.4, f, 0.35));
-      tone(ac, at + 1.2, 330, 1.2, { trill: 14 });
     },
   },
 } satisfies Record<string, Cue>;

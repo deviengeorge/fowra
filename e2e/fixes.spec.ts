@@ -321,6 +321,13 @@ test('a result is saved and both sides keep playing', async ({ page }) => {
   await page.locator('.kooz').click();
   await expect(page).toHaveURL(/sheet=kooz$/);
   await expect(dialog(page)).toContainText('علي');
+  // the show records itself, then goes out as a video file
+  await dialog(page).getByRole('button', { name: 'شغّل' }).click();
+  const send = dialog(page).getByRole('button', { name: 'ابعت الفيديو' });
+  await expect(send).toBeEnabled({ timeout: 20_000 });
+  const download = page.waitForEvent('download');
+  await send.click();
+  expect((await download).suggestedFilename()).toMatch(/^kooz\.(mp4|webm)$/);
   await page.goBack();
   await expect(dialog(page)).toHaveCount(0);
   await page.reload();

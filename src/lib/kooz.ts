@@ -7,3 +7,15 @@ export function kooz(matches: Match[]) {
   const goals = Math.max(0, ...taken.values());
   return { ids: [...taken].filter(([, n]) => n === goals).map(([id]) => id), goals };
 }
+
+/** The matches that built the الكوز, oldest first, each with the count so far. */
+export function koozGames(matches: Match[], ids: string[]) {
+  const taken = new Map(ids.map((id) => [id, 0]));
+  return matches
+    .filter((m) => m.loserIds.some((id) => taken.has(id)))
+    .map((match) => {
+      for (const id of match.loserIds) if (taken.has(id)) taken.set(id, taken.get(id)! + match.goals[0]);
+      // tied players may have lost different matches: the count follows whoever is ahead
+      return { match, total: Math.max(...taken.values()) };
+    });
+}

@@ -1,10 +1,11 @@
 import { t } from '../i18n';
 import { useState } from 'react';
-import { cue } from '../lib/feedback';
-import { kooz } from '../lib/kooz';
+import { buzz } from '../lib/feedback';
+import { kooz, koozGames } from '../lib/kooz';
 import type { Match, Player } from '../lib/types';
 import { Confirm, Dialog, Sheets } from './Dialog';
 import { Icon } from './Icon';
+import { KoozShow } from './KoozShow';
 import { useSheet } from './useSheet';
 
 const names = (players: Player[], ids: string[]) =>
@@ -33,12 +34,12 @@ export function MatchList({
           className="kooz"
           key={`${matches.length} ${worst.ids}`}
           onClick={() => {
-            cue('kooz');
+            buzz([100, 80, 100, 80, 500]);
             open('kooz');
           }}
         >
           <span className="mug">
-            <Icon name="cup" />
+            <Icon name="loser" />
           </span>
           <span>
             {t('results.koozLabel')} <b>{names(players, worst.ids)}</b>
@@ -49,13 +50,16 @@ export function MatchList({
       <Sheets>
         {sheet === 'kooz' && worst.ids.length > 0 && (
           <Dialog title={t('results.kooz')} onClose={close}>
-            <div className="kooz-stage">
-              <span className="mug">
-                <Icon name="cup" />
-              </span>
-              <b>{names(players, worst.ids)}</b>
-              <p>{t('results.conceded', { n: worst.goals })}</p>
-            </div>
+            <KoozShow
+              name={names(players, worst.ids)}
+              goals={worst.goals}
+              games={koozGames(matches, worst.ids).map(({ match, total }) => ({
+                vs: names(players, match.winnerIds),
+                lost: match.goals[0],
+                won: match.goals[1],
+                total,
+              }))}
+            />
           </Dialog>
         )}
       </Sheets>

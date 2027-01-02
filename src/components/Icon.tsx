@@ -1,4 +1,6 @@
 const PATHS = {
+  // a knocked-out face: crossed eyes and a frown
+  loser: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.500 8.500l3 3m0-3-3 3M13.500 8.500l3 3m0-3-3 3M8 17q4-4 8 0',
   sound: 'M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11',
   mute: 'M4 10v4h4l5 4V6L8 10zM17 9.500l5 5M22 9.500l-5 5',
   cup: 'M6 8h12l-1.5 12h-9zM5 8h14M9 8l2-5h3',
@@ -19,6 +21,9 @@ const PATHS = {
   backup: 'M12 3v12m-5-5 5 5 5-5M4 20h16',
   settings: 'M4 7h9m4 0h3M4 17h3m4 0h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
 };
+
+/** For the canvas, which draws the same shapes. */
+export const iconPath = (name: IconName) => PATHS[name];
 
 export type IconName = keyof typeof PATHS;
 
