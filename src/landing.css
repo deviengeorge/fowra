@@ -644,3 +644,53 @@ footer {
     opacity: 1;
   }
 }
+
+/* scroll-driven where the browser has it, plain cards elsewhere; nothing starts invisible */
+@supports (animation-timeline: view()) {
+  .cards article,
+  .cards li::before {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+  .cards li::before {
+    animation-name: light;
+    animation-range: cover 15% cover 35%;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 3rem;
+    scale: 0.94;
+  }
+}
+@keyframes light {
+  from {
+    background: var(--field-line);
+    scale: 0.7;
+  }
+}
+.cards article:hover .icons svg {
+  animation: hop 0.5s ease-out;
+}
+.icons svg:nth-child(2) {
+  animation-delay: 0.08s !important;
+}
+.icons svg:nth-child(3) {
+  animation-delay: 0.16s !important;
+}
+.icons svg:nth-child(4) {
+  animation-delay: 0.24s !important;
+}
+@keyframes hop {
+  40% {
+    translate: 0 -0.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cards article,
+  .cards li::before,
+  .cards .icons svg {
+    animation: none !important;
+  }
+}
